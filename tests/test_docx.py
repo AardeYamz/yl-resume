@@ -80,3 +80,10 @@ def test_cli_builds_both_and_imports(tmp_path: Path) -> None:
     import_main([str(pdf.with_suffix(".docx")), "--md", str(md), "-o", str(tmp_path / "again" / "resume.pdf")])
     assert md.read_text(encoding="utf-8") == RESUME
     assert (tmp_path / "again" / "resume.docx").exists()
+
+
+def test_undated_heading_round_trips(tmp_path: Path) -> None:
+    md = "---\nname: Jane Doe\ntitle: Jane Doe Resume\n---\n\n## Experience\n\n### **Acme** – Boston, MA\n\n#### Engineer | 01/2020 – Present\n\n- Did things\n"
+    out = tmp_path / "r.docx"
+    write_docx(md, out)
+    assert to_markdown(out) == md
