@@ -1,0 +1,35 @@
+name: CI
+
+# Static checks (diagram lint, actionlint, zizmor) and the pytest suite, through the shared ci.yml in AardeYamz/workflows.
+# Check names are `ci / <job>`; require `ci / gate`. Building and publishing the PDF lives in build.yml.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    permissions:
+      contents: read
+      pull-requests: read     # lists a PR's changed files
+      security-events: write  # zizmor SARIF (unused while advanced security is off)
+      actions: read
+    uses: AardeYamz/workflows/.github/workflows/ci.yml@b4c10c598dcccec03eae26e8aa2995b632efd53c # v1.2.1
+    with:
+      zizmor-advanced-security: false  # private repo without code scanning
+      python-version: '3.15'
+      # WeasyPrint renders through Pango; HarfBuzz-Subset keeps embedded fonts small.
+      install: >-
+        sudo apt-get update -q && sudo apt-get install -yq libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 &&
+        python -m pip install -q uv && uv sync --locked
+      test: uv run pytest
+      # resume.md is the product here, so a change to it must still run the tests (page-count check).
+      docs-only-paths: ':(glob)README.md LICENSE .gitignore'
