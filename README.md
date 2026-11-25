@@ -32,6 +32,15 @@ split on `|`, all-caps bold section titles, bold organization lines and italic r
 `List Bullet` bullets, and `Label:` paragraphs. Bold, italics and hyperlinks carry over. Review the `git diff` of
 `resume.md` after importing. Markdown → Word → Markdown round-trips exactly (tested).
 
+## Layout
+
+```
+resume.md            the resume source
+src/yl_resume/       build.py (Markdown -> HTML -> PDF), resume.css, fonts/
+tests/               build tests
+.github/             CI and Dependabot
+```
+
 ## Markdown conventions
 
 ```markdown
