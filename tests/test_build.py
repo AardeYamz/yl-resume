@@ -29,3 +29,8 @@ def test_page_limit_enforced(tmp_path: Path) -> None:
     src.write_text("---\nname: X\n---\n" + "\n".join(f"- line {i}" for i in range(300)), encoding="utf-8")
     with pytest.raises(SystemExit, match="pages"):
         build(src, tmp_path / "long.pdf", max_pages=1)
+
+
+def test_undated_heading_stays_together() -> None:
+    html = render_html("### **Acme** – Boston, MA\n")
+    assert '<h3><span class="left"><strong>Acme</strong> – Boston, MA</span></h3>' in html
