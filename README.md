@@ -1,20 +1,36 @@
 # yl-resume
 
-My resume, written in Markdown ([`resume.md`](resume.md)) and built to a one-page PDF with Python
-([WeasyPrint](https://weasyprint.org)).
+My resume, written in Markdown ([`resume.md`](resume.md)) and built with Python to a one-page PDF
+([WeasyPrint](https://weasyprint.org)) and a Word file ([python-docx](https://python-docx.readthedocs.io)). A Word file
+can also be imported back into the Markdown.
 
 ## Build
 
 Needs [uv](https://docs.astral.sh/uv/) and Pango (`sudo apt-get install libpango-1.0-0 libpangoft2-1.0-0`).
 
 ```sh
-uv run yl-resume                      # resume.md -> dist/resume.pdf
-uv run yl-resume other.md -o out.pdf  # any file, any output
+uv run yl-resume                      # resume.md -> dist/resume.pdf + dist/resume.docx
+uv run yl-resume other.md -o out.pdf  # any file; Word goes next to it (out.docx)
+uv run yl-resume --no-docx            # PDF only (--docx PATH to put the Word file elsewhere)
 uv run yl-resume --html dist/r.html   # also dump the intermediate HTML
 uv run pytest
 ```
 
-The build fails if the resume spills onto a second page (`--max-pages 0` turns that off).
+The build fails if the PDF spills onto a second page (`--max-pages 0` turns that off).
+
+## Start from a Word file
+
+Edited the resume in Word? Import it back:
+
+```sh
+uv run yl-resume-import "Yannis Lam Resume.docx"   # -> resume.md, then dist/resume.pdf + .docx
+uv run yl-resume-import new.docx --no-build        # only rewrite resume.md
+```
+
+The importer reads the layout the Word resume uses (and that the build writes): name first, a centered contact line
+split on `|`, all-caps bold section titles, bold organization lines and italic role lines with the dates after a tab,
+`List Bullet` bullets, and `Label:` paragraphs. Bold, italics and hyperlinks carry over. Review the `git diff` of
+`resume.md` after importing. Markdown → Word → Markdown round-trips exactly (tested).
 
 ## Markdown conventions
 
@@ -37,5 +53,5 @@ with Times New Roman, SIL OFL 1.1), so the PDF looks the same everywhere.
 ## CI
 
 - `ci.yml`: shared checks from [AardeYamz/workflows](https://github.com/AardeYamz/workflows) plus `pytest`.
-- `build.yml`: builds the PDF as an artifact on every run; pushes to `main` publish it to the
+- `build.yml`: builds the PDF and Word file as an artifact on every run; pushes to `main` publish both to the
   [`latest` release](../../releases/tag/latest).
