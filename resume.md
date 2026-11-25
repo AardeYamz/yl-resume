@@ -12,55 +12,55 @@ contact:
 
 ### **Voya Financial** – Braintree, MA
 
-#### Software Developer | 12/2022 – Present
+#### Software Developer, Back Office Application Development | 12/2022 – Present
 
-- Full stack development of Back Office Applications Suite – including Task Manager, Common Remitter, Case Installation, Claims Integration, Voya PayCloud applications.
-- Organized teams of India developers and infrastructure resources to successfully migrate 5100 plans (with 668k participants worth $51.8B) from OneAmerica to Voya's Payroll platform as part of Voya's OneAmerica retirement business acquisition
-- Drove cloud migration projects to break up monolith struts-based Java applications to new k8s based SpringBoot microservices.
-- Spearheaded application remediation and vulnerability management for SpringBoot and JDK upgrades
-- Secured password credentials through the onboarding and implementation of CyberArk Conjur.
+- Directed a cross-functional team of India-based developers to migrate 5,100 retirement plans (668K participants, $51.8B in assets) from OneAmerica onto Voya's Payroll platform as part of Voya's acquisition of OneAmerica's retirement business.
+- Drove cloud migration efforts, breaking up monolithic Struts-based Java applications into Kubernetes-native SpringBoot microservices on Azure Red Hat OpenShift.
+- Spearheaded vulnerability remediation and modernization for SpringBoot and JDK upgrades using agentic Copilot-driven pipelines.
+- Built and maintained the Back Office Applications Suite (Task Manager, Common Remitter, Case Installation, Claims Integration, Voya PayCloud) for the Retirement & Employee Benefits businesses.
+- Secured application credentials by onboarding and implementing CyberArk Conjur.
+- Elevated documentation and community-of-practice standards across 50+ Java developers.
 
-#### Associate Software Developer | 05/2021 – 12/2022
+#### Associate Software Developer, IT Rotational Program | 05/2021 – 12/2022
 
-- Led Angular development efforts for Common Remitter app migration to Azure cloud.
-- Refactored existing PWEB Java application of my.voya.com to remove unused endpoints.
-- Pioneered Java Development efforts of Swagger integration for MyVoyage app microservices.
-- Coordinated between App development and DevOps teams in integration of advanced CI/CD pipeline.
+- Led Angular front-end development for the Common Remitter application's migration to Azure cloud.
+- Refactored the Participant Web Java application (my.voya.com), eliminating unused endpoints to reduce technical debt.
+- Pioneered Java development of Swagger integration for MyVoyage app microservices.
+- Bridged App Development and DevOps teams to integrate an advanced CI/CD pipeline.
 
-#### Software Development Intern - Salesforce | 05/2019 – 08/2020
+#### Salesforce Development Intern | 05/2019 – 08/2020
 
-- Improved test coverage and stabilized Salesforce environments through the refactoring of automated Apex unit tests.
-- Developed and enhanced advanced coding skills through applied Apex, SOQL, SOSL, and VisualForce practice.
-- Refined understanding of software development life cycles with exposure to agile and scrum methodologies.
+- Improved test coverage and stabilized Salesforce environments by refactoring automated Apex unit tests.
+- Built hands-on expertise in Apex, SOQL, SOSL, and Visualforce, with exposure to Agile and Scrum across the full SDLC.
 
-### **College of Computer & Information Sciences** – Amherst, MA
+### **Manning College of Information & Computer Sciences, UMass Amherst** – Amherst, MA
 
-#### Undergraduate Course Assistant (345 – Data Management) | 09/2020 – 05/2021
+#### Undergraduate Course Assistant, CS 345 Data Management | 09/2020 – 05/2021
 
-- Proctored weekly classes for 1 class section of 100 students focusing on databases with SQL.
-- Hosted weekly office hours on Zoom to answer student questions.
+- Proctored weekly classes of 100 students, graded assignments, and hosted weekly office hours on SQL and data management.
+- Developed new course material, including SQL databases and Python-based autograders.
 
-#### Undergraduate Course Assistant (256 – Physical Computing) | 09/2019 – 12/2019
+#### Undergraduate Course Assistant, CICS 256 Physical Computing | 09/2019 – 12/2019
 
-- Proctored weekly labs for 1 class section of 35 students focusing on physical computing with Arduinos.
-- Quickly graded weekly lab reports for 2 sections totaling 75 students.
+- Proctored weekly labs on electronics and Arduino programming for 35 students; graded lab reports for 75 students across 2 sections.
 
 ### **Braintree Public Schools** – Braintree, MA
 
-#### IT Intern & Substitute Technician | 12/2016 – 05/2021
+#### Collegiate Intern & Substitute Technician, Office of Technology | 12/2016 – 06/2021
 
-- Supervised teams of 15 technicians, led BYOD onboarding and inventorying initiatives for 7000 devices.
-- Specialized in Chromebook repair, Chrome OS, and Google Admin Console, fixing 100+ damaged Chromebooks.
-- Assisted in the reimaging of 1000 Windows computers using DISM and SCCM.
-- Responded to helpdesk inquiries from teachers and school administrators in a timely manner.
+- Promoted from Student Technician to Substitute Technician, supervising teams of up to 20 technicians.
+- Led BYOD onboarding and inventory initiatives for 7,000+ devices district-wide.
+- Repaired 300+ Chromebooks and administered Chrome OS devices through Google Admin Console.
+- Reimaged 1,000+ Windows computers using DISM and SCCM, and upgraded 400 from Windows 7 to Windows 10.
 
 ## Education
 
 ### **University of Massachusetts Amherst – Commonwealth Honors College** – Amherst, MA
 
-#### Computer Science B.S & Economics B.A. Dual Degrees | 09/2017 – 05/2021
+#### Computer Science B.S. & Economics B.A. Dual Degrees | 09/2017 – 05/2021
 
-- **Relevant Courses:** Physical Computing, Data Structures, Data Management, Web Programming, Digital Forensics
+- GPA 3.69; Dean's List (6 semesters)
+- **Relevant Courses:** Physical Computing, Data Structures, Data Management, Web Programming, Computer Networks, Digital Forensics
 
 ## Projects
 
@@ -78,8 +78,8 @@ _Projects URL: [yannislam.org/projects](https://yannislam.org/projects)_
 
 ## Skills
 
-**Programming:** Java, Angular, JavaScript, Python, Apex, ReactJS, C, SQL, HTML & CSS, Arduino
+**Programming:** Java (SpringBoot, Struts, JBoss), Angular, JavaScript, Python, Apex, ReactJS, C, SQL, HTML & CSS, Arduino
 
-**Technologies:** Git, GitHub Copilot, Docker, K8s, CyberArk Conjur, Azure Data Factory, Azure App Services, Azure RedHat Openshift, Azure Blob Storage, Salesforce.com, AWS S3, CloudFront, & Route53, Linux, Windows 10, Chrome OS
+**Technologies:** Git, GitHub Copilot, Docker, K8s, CyberArk Conjur, Azure Data Factory, Azure App Services, Azure RedHat Openshift, Azure Blob Storage, Active Directory, ServiceNow, Salesforce.com, AWS S3, CloudFront, & Route53, Linux, Windows 10, Chrome OS
 
 **Applications:** Adobe Photoshop, Lightroom, DISM, SCCM, Google Admin Console
