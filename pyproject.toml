@@ -5,12 +5,14 @@ description = "Resume in Markdown, built to PDF with Python"
 requires-python = ">=3.15"
 dependencies = [
     "markdown>=3.11.3",
+    "python-docx>=1.2.0",
     "pyyaml>=6.0.4",
     "weasyprint>=70.0",
 ]
 
 [project.scripts]
-yl-resume = "yl_resume.build:main"
+yl-resume = "yl_resume.cli:build_main"
+yl-resume-import = "yl_resume.cli:import_main"
 
 [dependency-groups]
 dev = [
