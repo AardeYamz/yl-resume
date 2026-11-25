@@ -16,6 +16,15 @@ uv run pytest
 
 The build fails if the resume spills onto a second page (`--max-pages 0` turns that off).
 
+## Layout
+
+```
+resume.md            the resume source
+src/yl_resume/       build.py (Markdown -> HTML -> PDF), resume.css, fonts/
+tests/               build tests
+.github/             CI and Dependabot
+```
+
 ## Markdown conventions
 
 ```markdown
