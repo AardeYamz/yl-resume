@@ -1,7 +1,9 @@
 name: Build
 
 # Builds resume.md into a PDF and a Word file. Every run uploads both as an artifact; a push to main also publishes them
-# to the `latest` release (resume.pdf, resume.docx), so there are always stable download URLs.
+# to the `latest` release and to GitHub Pages, which v3.yannislam.org links to:
+#   https://aardeyamz.github.io/yl-resume/resume.pdf (and resume.docx)
+# The repo is public, so every job runs on GitHub-hosted runners; never point it at a self-hosted one.
 on:
   push:
     branches: [main]
@@ -17,7 +19,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ${{ vars.RUNNER || 'ubuntu-26.04' }}
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,11 +39,37 @@ jobs:
             dist/resume.pdf
             dist/resume.docx
           if-no-files-found: error
+      - name: Collect the Pages files
+        if: github.ref == 'refs/heads/main' && !github.event.repository.private
+        run: mkdir site && cp dist/resume.pdf dist/resume.docx site/
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: github.ref == 'refs/heads/main' && !github.event.repository.private
+        with:
+          path: site
+
+  # Needs Pages set to "GitHub Actions" in the repo settings.
+  pages:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      pages: write     # deploy the site
+      id-token: write  # deploy-pages proves where the artifact came from
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
-    runs-on: ${{ vars.RUNNER || 'ubuntu-26.04' }}
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: write  # create/update the `latest` release
