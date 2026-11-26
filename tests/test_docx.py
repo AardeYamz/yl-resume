@@ -25,7 +25,9 @@ def test_word_output_structure(tmp_path: Path) -> None:
     texts = [p.text for p in doc.paragraphs]
     assert texts[0] == "YANNIS LAM"
     assert "EXPERIENCE" in texts
-    assert "Voya Financial – Braintree, MA\t12/2022 – Present" in texts
+    # every "| dates" heading becomes "left<TAB>dates" (checked structurally, so editing resume.md never breaks this)
+    dated = [line.split(" | ")[-1] for line in RESUME.splitlines() if line.startswith("#") and " | " in line]
+    assert dated and all(any(t.endswith("\t" + d) for t in texts) for d in dated)
     assert sum(p.style.name == "List Bullet" for p in doc.paragraphs) == RESUME.count("\n- ")
     links = {r.target_ref for r in doc.part.rels.values() if r.is_external}
     assert "mailto:email@yannislam.org" in links

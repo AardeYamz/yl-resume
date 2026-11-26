@@ -8,78 +8,58 @@ contact:
   - "[linkedin.com/in/yannis-lam](https://www.linkedin.com/in/yannis-lam)"
 ---
 
+Software developer with 5+ years at Voya Financial building and modernizing Java, Spring Boot and Angular applications for the Retirement and Employee Benefits businesses: leading platform migrations, breaking monoliths into cloud microservices, and automating vulnerability remediation with AI-assisted pipelines.
+
 ## Experience
 
 ### **Voya Financial** – Braintree, MA
 
 #### Software Developer, Back Office Application Development | 12/2022 – Present
 
-- Directed a cross-functional team of India-based developers to migrate 5,100 retirement plans (668K participants, $51.8B in assets) from OneAmerica onto Voya's Payroll platform as part of Voya's acquisition of OneAmerica's retirement business.
-- Drove cloud migration efforts, breaking up monolithic Struts-based Java applications into Kubernetes-native SpringBoot microservices on Azure Red Hat OpenShift.
-- Spearheaded vulnerability remediation and modernization for SpringBoot and JDK upgrades using agentic Copilot-driven pipelines.
-- Built and maintained the Back Office Applications Suite (Task Manager, Common Remitter, Case Installation, Claims Integration, Voya PayCloud) for the Retirement & Employee Benefits businesses.
+- Directed a cross-functional team of India-based developers and infrastructure staff to migrate 5,100 retirement plans (668K participants, $51.8B in assets) onto Voya's Payroll platform after Voya's acquisition of OneAmerica's retirement business.
+- Drove cloud migration of monolithic Struts-based Java applications into Kubernetes-native Spring Boot microservices on Azure Red Hat OpenShift.
+- Spearheaded vulnerability remediation for Spring Boot and JDK upgrades using agentic GitHub Copilot pipelines.
+- Built and maintained the Back Office Applications Suite (Task Manager, Common Remitter, Case Installation, Claims Integration, Voya PayCloud) for the Retirement and Employee Benefits businesses.
 - Secured application credentials by onboarding and implementing CyberArk Conjur.
 - Elevated documentation and community-of-practice standards across 50+ Java developers.
 
 #### Associate Software Developer, IT Rotational Program | 05/2021 – 12/2022
 
-- Led Angular front-end development for the Common Remitter application's migration to Azure cloud.
-- Refactored the Participant Web Java application (my.voya.com), eliminating unused endpoints to reduce technical debt.
-- Pioneered Java development of Swagger integration for MyVoyage app microservices.
-- Bridged App Development and DevOps teams to integrate an advanced CI/CD pipeline.
+- Led Angular front-end development for the Common Remitter application's migration to Azure.
+- Pioneered Swagger integration for MyVoyage app microservices.
+- Refactored the Participant Web Java application (my.voya.com), removing unused endpoints to reduce technical debt.
+- Bridged App Development and DevOps teams to integrate a CI/CD pipeline.
 
 #### Salesforce Development Intern | 05/2019 – 08/2020
 
 - Improved test coverage and stabilized Salesforce environments by refactoring automated Apex unit tests.
-- Built hands-on expertise in Apex, SOQL, SOSL, and Visualforce, with exposure to Agile and Scrum across the full SDLC.
+
+## Earlier Experience
 
 ### **Manning College of Information & Computer Sciences, UMass Amherst** – Amherst, MA
 
-#### Undergraduate Course Assistant, CS 345 Data Management | 09/2020 – 05/2021
+#### Undergraduate Course Assistant, CS 345 Data Management & CICS 256 Physical Computing | 09/2019 – 05/2021
 
-- Proctored weekly classes of 100 students, graded assignments, and hosted weekly office hours on SQL and data management.
-- Developed new course material, including SQL databases and Python-based autograders.
-
-#### Undergraduate Course Assistant, CICS 256 Physical Computing | 09/2019 – 12/2019
-
-- Proctored weekly labs on electronics and Arduino programming for 35 students; graded lab reports for 75 students across 2 sections.
+- Taught weekly sections of up to 100 students in SQL and physical computing; built SQL course databases and Python-based autograders.
 
 ### **Braintree Public Schools** – Braintree, MA
 
-#### Collegiate Intern & Substitute Technician, Office of Technology | 12/2016 – 06/2021
+#### Student Technician to Substitute Technician | 12/2016 – 06/2021
 
-- Promoted from Student Technician to Substitute Technician, supervising teams of up to 20 technicians.
-- Led BYOD onboarding and inventory initiatives for 7,000+ devices district-wide.
-- Repaired 300+ Chromebooks and administered Chrome OS devices through Google Admin Console.
-- Reimaged 1,000+ Windows computers using DISM and SCCM, and upgraded 400 from Windows 7 to Windows 10.
+- Supervised teams of up to 20 technicians; led BYOD onboarding and inventory for 7,000+ devices and reimaged 1,000+ Windows computers with DISM and SCCM.
 
 ## Education
 
 ### **University of Massachusetts Amherst – Commonwealth Honors College** – Amherst, MA
 
-#### Computer Science B.S. & Economics B.A. Dual Degrees | 09/2017 – 05/2021
+#### B.S. Computer Science & B.A. Economics | 09/2017 – 05/2021
 
 - GPA 3.69; Dean's List (6 semesters)
-- **Relevant Courses:** Physical Computing, Data Structures, Data Management, Web Programming, Computer Networks, Digital Forensics
-
-## Projects
-
-_Projects URL: [yannislam.org/projects](https://yannislam.org/projects)_
-
-### **DBTBT.com (Don’t Buy This Buy That)** | 12/2020
-
-- Developed a ReactJS website that paired Amazon products with stocks to encourage investments over shopping.
-- Frontend communicated with AWS RDS to receive stock prices and Amazon.com web scraper backend.
-
-### **Raspberry Pi Python Timelapse Controller (HackUMass VII)** | 10/2019
-
-- Controlled a DSLR camera using a Raspberry Pi Python script.
-- Script took a time interval input and sent it to the DSLR, received images were compiled and encoded into a video.
 
 ## Skills
 
-**Programming:** Java (SpringBoot, Struts, JBoss), Angular, JavaScript, Python, Apex, ReactJS, C, SQL, HTML & CSS, Arduino
+**Languages & frameworks:** Java, Spring Boot, Struts, JBoss, Angular, JavaScript, React, Python, SQL, Apex
 
-**Technologies:** Git, GitHub Copilot, Docker, K8s, CyberArk Conjur, Azure Data Factory, Azure App Services, Azure RedHat Openshift, Azure Blob Storage, Active Directory, ServiceNow, Salesforce.com, AWS S3, CloudFront, & Route53, Linux, Windows 10, Chrome OS
+**Cloud & DevOps:** Azure (App Services, Data Factory, Blob Storage, API Management), Azure Red Hat OpenShift, Kubernetes, Docker, Podman, CI/CD pipelines, AWS (S3, CloudFront, Route 53)
 
-**Applications:** Adobe Photoshop, Lightroom, DISM, SCCM, Google Admin Console
+**Tools & platforms:** GitHub Copilot, Git, CyberArk Conjur, Active Directory, ServiceNow, Salesforce, Linux
