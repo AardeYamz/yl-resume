@@ -1,3 +1,4 @@
+# Dependabot runs on standard GitHub-hosted runners (repository setting "Runner type"); the self-hosted runners have no Docker.
 version: 2
 updates:
   - package-ecosystem: github-actions

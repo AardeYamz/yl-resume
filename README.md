@@ -1,5 +1,10 @@
 # yl-resume
 
+[![CI](https://github.com/AardeYamz/yl-resume/actions/workflows/ci.yml/badge.svg)](https://github.com/AardeYamz/yl-resume/actions/workflows/ci.yml)
+[![Build](https://github.com/AardeYamz/yl-resume/actions/workflows/build.yml/badge.svg)](https://github.com/AardeYamz/yl-resume/actions/workflows/build.yml)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![WeasyPrint](https://img.shields.io/badge/WeasyPrint-2A6F97)
+
 My resume, written in Markdown ([`resume.md`](resume.md)) and built with Python to a one-page PDF
 ([WeasyPrint](https://weasyprint.org)) and a Word file ([python-docx](https://python-docx.readthedocs.io)). A Word file
 can also be imported back into the Markdown.
@@ -61,6 +66,6 @@ with Times New Roman, SIL OFL 1.1), so the PDF looks the same everywhere.
 
 ## CI
 
-- `ci.yml`: shared checks from [AardeYamz/workflows](https://github.com/AardeYamz/workflows) plus `pytest`.
+- `ci.yml`: shared checks from [AardeYamz/infra-workflows](https://github.com/AardeYamz/infra-workflows) plus `pytest`.
 - `build.yml`: builds the PDF and Word file as an artifact on every run; pushes to `main` publish both to the
   [`latest` release](../../releases/tag/latest).

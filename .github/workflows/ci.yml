@@ -1,6 +1,6 @@
 name: CI
 
-# Static checks (diagram lint, actionlint, zizmor) and the pytest suite, through the shared ci.yml in AardeYamz/workflows.
+# Static checks (diagram lint, actionlint, zizmor) and the pytest suite, through the shared ci.yml in AardeYamz/infra-workflows.
 # Check names are `ci / <job>`; require `ci / gate`. Building and publishing the PDF lives in build.yml.
 on:
   push:
@@ -22,7 +22,7 @@ jobs:
       pull-requests: read     # lists a PR's changed files
       security-events: write  # zizmor SARIF (unused while advanced security is off)
       actions: read
-    uses: AardeYamz/workflows/.github/workflows/ci.yml@eafc5e563897385646641039275f03d34ea4f971 # v1.2.4
+    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@c42de98b8e88101cabae38dfe6d9572f06f88789 # v1.5.0
     with:
       zizmor-advanced-security: false  # private repo without code scanning
       python-version: '3.15'
