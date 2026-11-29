@@ -66,6 +66,6 @@ with Times New Roman, SIL OFL 1.1), so the PDF looks the same everywhere.
 
 ## CI
 
-- `ci.yml`: shared checks from [AardeYamz/workflows](https://github.com/AardeYamz/workflows) plus `pytest`.
+- `ci.yml`: shared checks from [AardeYamz/infra-workflows](https://github.com/AardeYamz/infra-workflows) plus `pytest`.
 - `build.yml`: builds the PDF and Word file as an artifact on every run; pushes to `main` publish both to the
   [`latest` release](../../releases/tag/latest).
