@@ -1,5 +1,10 @@
 # yl-resume
 
+[![CI](https://github.com/AardeYamz/yl-resume/actions/workflows/ci.yml/badge.svg)](https://github.com/AardeYamz/yl-resume/actions/workflows/ci.yml)
+[![Build](https://github.com/AardeYamz/yl-resume/actions/workflows/build.yml/badge.svg)](https://github.com/AardeYamz/yl-resume/actions/workflows/build.yml)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![WeasyPrint](https://img.shields.io/badge/WeasyPrint-2A6F97)
+
 My resume, written in Markdown ([`resume.md`](resume.md)) and built with Python to a one-page PDF
 ([WeasyPrint](https://weasyprint.org)) and a Word file ([python-docx](https://python-docx.readthedocs.io)). A Word file
 can also be imported back into the Markdown.
