@@ -1,6 +1,6 @@
 name: CI
 
-# Static checks (diagram lint, actionlint, zizmor) and the pytest suite, through the shared ci.yml in AardeYamz/workflows.
+# Static checks (diagram lint, actionlint, zizmor) and the pytest suite, through the shared ci.yml in AardeYamz/infra-workflows.
 # Check names are `ci / <job>`; require `ci / gate`. Building and publishing the PDF lives in build.yml.
 on:
   push:
