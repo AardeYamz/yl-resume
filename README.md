@@ -64,8 +64,15 @@ contact: [Boston, MA, "[site.com](https://site.com)"]
 Styling is in [`src/yl_resume/resume.css`](src/yl_resume/resume.css). The font is bundled Liberation Serif (metric-compatible
 with Times New Roman, SIL OFL 1.1), so the PDF looks the same everywhere.
 
-## CI
+## How it is built
 
-- `ci.yml`: shared checks from [AardeYamz/infra-workflows](https://github.com/AardeYamz/infra-workflows) plus `pytest`.
-- `build.yml`: builds the PDF and Word file as an artifact on every run; pushes to `main` publish both to the
-  [`latest` release](../../releases/tag/latest).
+| Workflow | What it does | Keys |
+|---|---|---|
+| `ci.yml` | shared lint and `pytest` | none |
+| `build.yml` | builds the PDF and Word file as an artifact on every run; a push to `main` publishes both to the [`latest` release](../../releases/tag/latest) | none (`GITHUB_TOKEN`) |
+
+Shared workflows come from [infra-workflows](https://github.com/AardeYamz/infra-workflows), pinned by SHA. Jobs run on the self-hosted runner named in the `RUNNER` variable.
+
+`main` is merged into every open PR hourly, from [infra-sites](https://github.com/AardeYamz/infra-sites) (`bulk-repos.yml`) with a one-hour GitHub App token; no key for it is stored here. A PR that conflicts gets a comment. Add the `no-sync` label to opt a PR out. Fork and Dependabot PRs are skipped.
+
+Every repo, with a diagram: [gitops.md](https://github.com/AardeYamz/dev-repos/blob/main/docs/gitops.md). Keys and how they rotate: [secrets.md](https://github.com/AardeYamz/infra-sites/blob/main/docs/secrets.md).
