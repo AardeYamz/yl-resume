@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/AardeYamz/yl-resume/actions/workflows/ci.yml/badge.svg)](https://github.com/AardeYamz/yl-resume/actions/workflows/ci.yml)
 [![Build](https://github.com/AardeYamz/yl-resume/actions/workflows/build.yml/badge.svg)](https://github.com/AardeYamz/yl-resume/actions/workflows/build.yml)
-[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://docs.python.org/3/)
-[![WeasyPrint](https://img.shields.io/badge/WeasyPrint-2A6F97)](https://doc.courtbouillon.org/weasyprint/stable/)
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![WeasyPrint](https://img.shields.io/badge/WeasyPrint-2A6F97)](https://weasyprint.org/)
 
 My resume, written in Markdown ([`resume.md`](resume.md)) and built with Python to a one-page PDF
 ([WeasyPrint](https://weasyprint.org)) and a Word file ([python-docx](https://python-docx.readthedocs.io)). A Word file
