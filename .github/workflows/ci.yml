@@ -22,7 +22,7 @@ jobs:
       pull-requests: read     # lists a PR's changed files
       security-events: write  # zizmor SARIF (unused while advanced security is off)
       actions: read
-    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@70cdb688d761f9c8070dac1fdcbe6dcb2324a433 # v1.5.10
+    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@dc0da14f91c41822e3447a277c6ed28465141930 # v1.5.13
     with:
       zizmor-advanced-security: false  # private repo without code scanning
       python-version: '3.15'
