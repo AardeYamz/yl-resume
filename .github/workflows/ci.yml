@@ -24,6 +24,7 @@ jobs:
       actions: read
     uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@4bdae1ae27891e750d7239dd9a12798c880a74ce # v1.16.5
     with:
+      branch-limit: true   # ci / Branch limit, covered by ci / gate
       zizmor-advanced-security: false  # private repo without code scanning
       python-version: '3.15'
       # WeasyPrint renders through Pango; HarfBuzz-Subset keeps embedded fonts small.
