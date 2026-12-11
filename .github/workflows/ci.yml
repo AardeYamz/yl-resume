@@ -24,6 +24,7 @@ jobs:
       actions: read
     uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@0df757618679b23140c0d4b72b92c3f3aaa006fa # v1.21.0
     with:
+      runs-on: ubuntu-26.04  # public repo: never run a fork's pull request code on the self-hosted runner
       zizmor-advanced-security: false  # code scanning is not enabled on this repo
       python-version: '3.15'
       # WeasyPrint renders through Pango; HarfBuzz-Subset keeps embedded fonts small.

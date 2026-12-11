@@ -75,7 +75,7 @@ with Times New Roman, SIL OFL 1.1), so the PDF looks the same everywhere.
 | `ci.yml` | shared lint and `pytest` | none |
 | `build.yml` | builds the PDF and Word file as an artifact on every run; a push to `main` publishes both to the [`latest` release](../../releases/tag/latest) and deploys `site/` plus both files to GitHub Pages (<https://aardeyamz.github.io/yl-resume/>) | none (`GITHUB_TOKEN`) |
 
-Shared workflows come from [infra-workflows](https://github.com/AardeYamz/infra-workflows), pinned by SHA. `build.yml` runs on GitHub-hosted `ubuntu-26.04` runners, which are free for public repos. The shared CI workflow runs on the self-hosted runner named in the `RUNNER` variable.
+Shared workflows come from [infra-workflows](https://github.com/AardeYamz/infra-workflows), pinned by SHA. Every job runs on GitHub-hosted `ubuntu-26.04` runners, which are free for public repos. The repo is public, so a pull request from a fork must never reach the self-hosted runner; `ci.yml` and `build.yml` both name the hosted label.
 
 `main` is merged into every open PR a few times a day, from [infra-sites](https://github.com/AardeYamz/infra-sites) (`bulk-repos.yml`) with a one-hour GitHub App token; no key for it is stored here. A PR that conflicts gets a comment. Add the `no-sync` label to opt a PR out. Fork and Dependabot PRs are skipped.
 
