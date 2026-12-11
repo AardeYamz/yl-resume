@@ -22,7 +22,7 @@ jobs:
       pull-requests: read     # lists a PR's changed files
       security-events: write  # zizmor SARIF (unused while advanced security is off)
       actions: read
-    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@0b5e5f44005797a4e270f364403f85016401f48c # v1.16.10
+    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@0df757618679b23140c0d4b72b92c3f3aaa006fa # v1.21.0
     with:
       zizmor-advanced-security: false  # private repo without code scanning
       python-version: '3.15'
@@ -41,4 +41,4 @@ jobs:
     permissions:
       contents: read
       pull-requests: write   # comments which branches to delete
-    uses: AardeYamz/infra-workflows/.github/workflows/branch-limit.yml@0b5e5f44005797a4e270f364403f85016401f48c # v1.16.10
+    uses: AardeYamz/infra-workflows/.github/workflows/branch-limit.yml@0df757618679b23140c0d4b72b92c3f3aaa006fa # v1.21.0
