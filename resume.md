@@ -8,57 +8,58 @@ contact:
   - "[linkedin.com/in/yannis-lam](https://www.linkedin.com/in/yannis-lam)"
 ---
 
+Software developer with 5+ years at Voya Financial building and modernizing Java, Spring Boot and Angular applications for the Retirement and Employee Benefits businesses: leading platform migrations, breaking monoliths into cloud microservices, and automating vulnerability remediation with AI-assisted pipelines.
+
 ## Experience
 
-### **Voya Financial** – Braintree, MA | 12/2022 – Present
+### **Voya Financial** – Braintree, MA
 
-#### Software Developer
+#### Software Developer, Back Office Application Development | 12/2022 – Present
 
-- Full stack development of Back Office Applications Suites – including Task Manager, Common Remitter, Case Installation, Claims Integration, Voya PayCloud applications for Retirement & Employee Benefits businesses.
-- Organized teams of India developers and infrastructure resources to successfully migrate 5100 plans (with 668k participants worth $51.8B) from OneAmerica to Voya's Payroll platform.
-- Drove cloud migration projects to break up monolith struts-based on-premise Java applications to new k8s based SpringBoot microservices.
-- Spearheaded application remediation and vulnerability management for SpringBoot and JDK upgrades with agentic copilot pipelines
-- Improved documentation and community of practice standards across 50+ Java developers
+- Directed a cross-functional team of India-based developers and infrastructure staff to migrate 5,100 retirement plans (668K participants, $51.8B in assets) onto Voya's Payroll platform after Voya's acquisition of OneAmerica's retirement business.
+- Drove cloud migration of monolithic Struts-based Java applications into Kubernetes-native Spring Boot microservices on Azure Red Hat OpenShift.
+- Spearheaded vulnerability remediation for Spring Boot and JDK upgrades using agentic GitHub Copilot pipelines.
+- Built and maintained the Back Office Applications Suite (Task Manager, Common Remitter, Case Installation, Claims Integration, Voya PayCloud) for the Retirement and Employee Benefits businesses.
+- Secured application credentials by onboarding and implementing CyberArk Conjur.
+- Elevated documentation and community-of-practice standards across 50+ Java developers.
 
-#### Associate Software Developer | 05/2021 – 12/2022
+#### Associate Software Developer, IT Rotational Program | 05/2021 – 12/2022
 
-- Led Angular development efforts for Common Remitter application migration to Azure cloud.
-- Refactored existing Participant Web Java application of my.voya.com to remove unused endpoints.
-- Coordinated between App development and DevOps teams in integration of advanced CI/CD pipeline.
+- Led Angular front-end development for the Common Remitter application's migration to Azure.
+- Pioneered Swagger integration for MyVoyage app microservices.
+- Refactored the Participant Web Java application (my.voya.com), removing unused endpoints to reduce technical debt.
+- Bridged App Development and DevOps teams to integrate a CI/CD pipeline.
 
-#### Software Development Intern – Salesforce | 05/2019 – 08/2020
+#### Salesforce Development Intern | 05/2019 – 08/2020
 
-- Improved test coverage and stabilized Salesforce environments through the refactoring of automated Apex unit tests.
-- Developed and enhanced advanced coding skills through applied Apex, SOQL, SOSL, and VisualForce practice.
+- Improved test coverage and stabilized Salesforce environments by refactoring automated Apex unit tests.
 
-### **College of Computer & Information Sciences** – Amherst, MA | 09/2019 – 05/2021
+## Earlier Experience
 
-#### Undergraduate Course Assistant
+### **Manning College of Information & Computer Sciences, UMass Amherst** – Amherst, MA
 
-- Proctored weekly classes for 1 class section of 100 students focusing on databases with SQL and physical computing
-- Hosted weekly office hours on Zoom to answer student questions.
+#### Undergraduate Course Assistant, CS 345 Data Management & CICS 256 Physical Computing | 09/2019 – 05/2021
 
-### **Braintree Public Schools** – Braintree, MA | 12/2016 – 05/2021
+- Taught weekly sections of up to 100 students in SQL and physical computing; built SQL course databases and Python-based autograders.
 
-#### IT Intern & Substitute Technician
+### **Braintree Public Schools** – Braintree, MA
 
-- Supervised teams of 15 technicians, led BYOD onboarding and inventorying initiatives for 7000 devices.
-- Specialized in Chromebook repair, Chrome OS, and Google Admin Console, fixing 100+ damaged Chromebooks.
-- Assisted in the reimaging of 1000 Windows computers using DISM and SCCM.
-- Responded to helpdesk inquiries from teachers and school administrators in a timely manner.
+#### Student Technician to Substitute Technician | 12/2016 – 06/2021
+
+- Supervised teams of up to 20 technicians; led BYOD onboarding and inventory for 7,000+ devices and reimaged 1,000+ Windows computers with DISM and SCCM.
 
 ## Education
 
-### **University of Massachusetts Amherst – Commonwealth Honors College** – Amherst, MA | 09/2017 – 05/2021
+### **University of Massachusetts Amherst – Commonwealth Honors College** – Amherst, MA
 
-#### Computer Science B.S & Economics B.A. Dual Degrees
+#### B.S. Computer Science & B.A. Economics | 09/2017 – 05/2021
 
-- Relevant Courses: Physical Computing, Data Structures, Data Management, Web Programming, Digital Forensics
+- GPA 3.69; Dean's List (6 semesters)
 
 ## Skills
 
-**Programming:** Java, Angular, JavaScript, Python, Apex, ReactJS, C, SQL, HTML & CSS, Arduino
+**Languages & frameworks:** Java, Spring Boot, Struts, JBoss, Angular, JavaScript, React, Python, SQL, Apex
 
-**Technologies:** Git, GitHub Copilot, Docker, Podman, K8s, CyberArk Conjur, Azure Data Factory, Azure App Services, Azure RedHat Openshift, Azure Blob Storage, Azure API Management, Salesforce.com, AWS S3, CloudFront, & Route53, Linux, Windows 10, Chrome OS
+**Cloud & DevOps:** Azure (App Services, Data Factory, Blob Storage, API Management), Azure Red Hat OpenShift, Kubernetes, Docker, Podman, CI/CD pipelines, AWS (S3, CloudFront, Route 53)
 
-**Applications:** Adobe Photoshop, Lightroom, DISM, SCCM, Google Admin Console
+**Tools & platforms:** GitHub Copilot, Git, CyberArk Conjur, Active Directory, ServiceNow, Salesforce, Linux
