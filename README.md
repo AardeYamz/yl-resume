@@ -9,6 +9,9 @@ My resume, written in Markdown ([`resume.md`](resume.md)) and built with Python 
 ([WeasyPrint](https://weasyprint.org)) and a Word file ([python-docx](https://python-docx.readthedocs.io)). A Word file
 can also be imported back into the Markdown.
 
+The newest build is served at <https://aardeyamz.github.io/yl-resume/> ([PDF](https://aardeyamz.github.io/yl-resume/resume.pdf),
+[Word](https://aardeyamz.github.io/yl-resume/resume.docx)), and in the [`latest` release](../../releases/tag/latest).
+
 ## Build
 
 Needs [uv](https://docs.astral.sh/uv/) and Pango (`sudo apt-get install libpango-1.0-0 libpangoft2-1.0-0`).
@@ -41,6 +44,7 @@ split on `|`, all-caps bold section titles, bold organization lines and italic r
 
 ```
 resume.md            the resume source
+site/                landing page for GitHub Pages
 src/yl_resume/       build.py (Markdown -> HTML -> PDF), resume.css, fonts/
 tests/               build tests
 .github/             CI and Dependabot
@@ -69,9 +73,9 @@ with Times New Roman, SIL OFL 1.1), so the PDF looks the same everywhere.
 | Workflow | What it does | Keys |
 |---|---|---|
 | `ci.yml` | shared lint and `pytest` | none |
-| `build.yml` | builds the PDF and Word file as an artifact on every run; a push to `main` publishes both to the [`latest` release](../../releases/tag/latest) | none (`GITHUB_TOKEN`) |
+| `build.yml` | builds the PDF and Word file as an artifact on every run; a push to `main` publishes both to the [`latest` release](../../releases/tag/latest) and deploys `site/` plus both files to GitHub Pages (<https://aardeyamz.github.io/yl-resume/>) | none (`GITHUB_TOKEN`) |
 
-Shared workflows come from [infra-workflows](https://github.com/AardeYamz/infra-workflows), pinned by SHA. Jobs run on the self-hosted runner named in the `RUNNER` variable.
+Shared workflows come from [infra-workflows](https://github.com/AardeYamz/infra-workflows), pinned by SHA. `build.yml` runs on GitHub-hosted `ubuntu-26.04` runners, which are free for public repos. The shared CI workflow runs on the self-hosted runner named in the `RUNNER` variable.
 
 `main` is merged into every open PR a few times a day, from [infra-sites](https://github.com/AardeYamz/infra-sites) (`bulk-repos.yml`) with a one-hour GitHub App token; no key for it is stored here. A PR that conflicts gets a comment. Add the `no-sync` label to opt a PR out. Fork and Dependabot PRs are skipped.
 
