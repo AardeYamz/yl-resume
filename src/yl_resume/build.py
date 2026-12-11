@@ -23,16 +23,18 @@ SPLIT = " | "
 
 
 class RightAlignedDates(Treeprocessor):
-    """Split ``### Left | Right`` headings into two spans so CSS can push the right part over."""
+    """Wrap h3/h4 text in a left span, and ``### Left | Right`` into left and right spans, so CSS can push the right
+    part over. Wrapping even undated headings keeps flex layout from spreading their bold and plain parts apart."""
 
     def run(self, root: etree.Element) -> None:
         for el in root.iter():
-            if el.tag in ("h3", "h4") and el.text and SPLIT in el.text and len(el) == 0:
-                left, right = el.text.rsplit(SPLIT, 1)
+            if el.tag in ("h3", "h4") and el.text and len(el) == 0:
+                left, _, right = el.text.rpartition(SPLIT) if SPLIT in el.text else (el.text, "", "")
                 el.text = None
                 for cls, text in (("left", left), ("right", right)):
-                    span = etree.SubElement(el, "span", {"class": cls})
-                    span.text = text.strip()
+                    if text.strip():
+                        span = etree.SubElement(el, "span", {"class": cls})
+                        span.text = text.strip()
 
 
 class ResumeExtension(markdown.Extension):
