@@ -1,7 +1,7 @@
 name: Build
 
 # Builds resume.md into a PDF and a Word file. Every run uploads both as an artifact; a push to main also publishes them
-# to the `latest` release and to GitHub Pages, which v3.yannislam.org links to:
+# to the `latest` release and to GitHub Pages, which serves both at a stable URL:
 #   https://aardeyamz.github.io/yl-resume/ (resume.pdf and resume.docx)
 # The repo is public, so every job runs on GitHub-hosted runners; never point it at a self-hosted one.
 on:
@@ -47,7 +47,7 @@ jobs:
         with:
           path: _site
 
-  # Needs Pages set to "GitHub Actions" in the repo settings (done through the API in this change).
+  # Needs Pages set to "GitHub Actions" in the repo settings. Done: build type "workflow".
   pages:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
