@@ -20,12 +20,12 @@ jobs:
     permissions:
       contents: read
       pull-requests: read     # lists a PR's changed files
-      security-events: write  # zizmor SARIF (unused while advanced security is off)
+      security-events: write  # zizmor SARIF
       actions: read
     uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@7376f464864a99a18207b3418d5c699d66f741bb # v1.24.6
     with:
       runs-on: ubuntu-26.04  # public repo: never run a fork's pull request code on the self-hosted runner
-      zizmor-advanced-security: false  # code scanning is not enabled on this repo
+      zizmor-advanced-security: true  # public repo: code scanning is free
       python-version: '3.15'
       # WeasyPrint renders through Pango; HarfBuzz-Subset keeps embedded fonts small.
       install: >-

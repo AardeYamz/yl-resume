@@ -2,7 +2,7 @@ name: Build
 
 # Builds resume.md into a PDF and a Word file. Every run uploads both as an artifact; a push to main also publishes them
 # to the `latest` release and to GitHub Pages, which serves both at a stable URL:
-#   https://aardeyamz.github.io/yl-resume/ (resume.pdf and resume.docx)
+#   https://resume.yannislam.org/ (resume.pdf and resume.docx)
 # The repo is public, so every job runs on GitHub-hosted runners; never point it at a self-hosted one.
 on:
   push:

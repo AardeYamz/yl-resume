@@ -9,8 +9,8 @@ My resume, written in Markdown ([`resume.md`](resume.md)) and built with Python 
 ([WeasyPrint](https://weasyprint.org)) and a Word file ([python-docx](https://python-docx.readthedocs.io)). A Word file
 can also be imported back into the Markdown.
 
-The newest build is served at <https://aardeyamz.github.io/yl-resume/> ([PDF](https://aardeyamz.github.io/yl-resume/resume.pdf),
-[Word](https://aardeyamz.github.io/yl-resume/resume.docx)), and in the [`latest` release](../../releases/tag/latest).
+The newest build is served at <https://resume.yannislam.org/> ([PDF](https://resume.yannislam.org/resume.pdf),
+[Word](https://resume.yannislam.org/resume.docx)), and in the [`latest` release](../../releases/tag/latest).
 
 ## Build
 
@@ -73,7 +73,7 @@ with Times New Roman, SIL OFL 1.1), so the PDF looks the same everywhere.
 | Workflow | What it does | Keys |
 |---|---|---|
 | `ci.yml` | shared lint and `pytest` | none |
-| `build.yml` | builds the PDF and Word file as an artifact on every run; a push to `main` publishes both to the [`latest` release](../../releases/tag/latest) and deploys `site/` plus both files to GitHub Pages (<https://aardeyamz.github.io/yl-resume/>) | none (`GITHUB_TOKEN`) |
+| `build.yml` | builds the PDF and Word file as an artifact on every run; a push to `main` publishes both to the [`latest` release](../../releases/tag/latest) and deploys `site/` plus both files to GitHub Pages (<https://resume.yannislam.org/>) | none (`GITHUB_TOKEN`) |
 
 Shared workflows come from [infra-workflows](https://github.com/AardeYamz/infra-workflows), pinned by SHA. Every job runs on GitHub-hosted `ubuntu-26.04` runners, which are free for public repos. The repo is public, so a pull request from a fork must never reach the self-hosted runner; `ci.yml` and `build.yml` both name the hosted label.
 
