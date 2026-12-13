@@ -80,3 +80,7 @@ Shared workflows come from [infra-workflows](https://github.com/AardeYamz/infra-
 `main` is merged into every open PR a few times a day, from [infra-sites](https://github.com/AardeYamz/infra-sites) (`bulk-repos.yml`) with a one-hour GitHub App token; no key for it is stored here. A PR that conflicts gets a comment. Add the `no-sync` label to opt a PR out. Fork and Dependabot PRs are skipped.
 
 Every repo, with a diagram: [gitops.md](https://github.com/AardeYamz/dev-repos/blob/main/docs/gitops.md). Keys and how they rotate: [secrets.md](https://github.com/AardeYamz/infra-sites/blob/main/docs/secrets.md).
+
+## Third-party licences
+
+The code is MIT ([`LICENSE`](LICENSE)). The resume itself (`resume.md` and the PDF and Word files built from it) is not licensed for reuse: all rights reserved. The bundled Liberation Serif fonts are under the SIL OFL 1.1 ([`LICENSE-LiberationSerif`](src/yl_resume/fonts/LICENSE-LiberationSerif)).
