@@ -36,6 +36,30 @@ jobs:
       # resume.md is the product here, so a change to it must still run the tests (page-count check).
       docs-only-paths: ':(glob)README.md LICENSE .gitignore'
 
+  # Test coverage for Codecov; `ci` above runs the same tests as the gate.
+  coverage:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Pango
+        run: sudo apt-get update -q && sudo apt-get install -yq libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Test with coverage
+        run: uv run --locked pytest --cov=yl_resume --cov-report=term --cov-report=xml
+      # No token: the Codecov account accepts tokenless uploads for public repos.
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        with:
+          files: coverage.xml
+          disable_search: true
+
   # Fails while the repo has more than 40 branches and comments which to delete. Its own job, so that it alone can write
   # to the PR; it checks out nothing. Required check: branch-limit / Branch limit.
   branch-limit:

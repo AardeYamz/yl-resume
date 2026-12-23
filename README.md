@@ -1,6 +1,7 @@
 # Yannis's Resume (yl-resume)
 
 [![CI](https://github.com/AardeYamz/yl-resume/actions/workflows/ci.yml/badge.svg)](https://github.com/AardeYamz/yl-resume/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/AardeYamz/yl-resume/graph/badge.svg)](https://codecov.io/gh/AardeYamz/yl-resume)
 [![Build](https://github.com/AardeYamz/yl-resume/actions/workflows/build.yml/badge.svg)](https://github.com/AardeYamz/yl-resume/actions/workflows/build.yml)
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![WeasyPrint](https://img.shields.io/badge/WeasyPrint-2A6F97)](https://weasyprint.org/)
