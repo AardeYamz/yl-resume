@@ -18,6 +18,7 @@ yl-resume-import = "yl_resume.cli:import_main"
 dev = [
     "pypdf>=7.1.1",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
 ]
 
 [build-system]
