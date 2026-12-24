@@ -1,8 +1,8 @@
 name: Build
 
 # Builds resume.md into a PDF and a Word file. Every run uploads both as an artifact; a push to main also publishes them
-# to the `latest` release and to GitHub Pages, which serves both at a stable URL:
-#   https://resume.yannislam.org/ (resume.pdf and resume.docx)
+# to the `latest` release and to GitHub Pages, which serves them at a stable URL:
+#   https://resume.yannislam.org/ (resume.pdf, resume.docx and the source, resume.md)
 # The repo is public, so every job runs on GitHub-hosted runners; never point it at a self-hosted one.
 on:
   push:
@@ -41,7 +41,7 @@ jobs:
           if-no-files-found: error
       # Inlines the theme pinned in theme.json (SHA-256 checked) into the landing page; fetched with the runner's own Node.
       - name: Build the Pages files
-        run: python3 scripts/build_site.py && cp dist/resume.pdf dist/resume.docx _site/
+        run: python3 scripts/build_site.py && cp dist/resume.pdf dist/resume.docx resume.md _site/
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: github.ref == 'refs/heads/main'
         with:
