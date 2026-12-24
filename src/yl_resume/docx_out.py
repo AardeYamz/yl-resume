@@ -88,13 +88,11 @@ def _dated_line(doc, el: etree.Element, italic: bool) -> None:
     p.paragraph_format.keep_with_next = True
     p.paragraph_format.space_before = Pt(2)
     spans = {s.get("class"): s for s in el.findall("span")}
-    if spans:  # left always, right only when the heading has `` | dates``
+    if spans:  # none in an empty heading; else left always, right only when the heading has `` | dates``
         _inline(p, spans["left"], italic=italic)
         if "right" in spans:
             _run(p, "\t", False, False, None)
             _inline(p, spans["right"])
-    else:
-        _inline(p, el, italic=italic)
 
 
 def write_docx(source: str, out: Path) -> None:

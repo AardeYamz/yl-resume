@@ -22,7 +22,7 @@ Needs [uv](https://docs.astral.sh/uv/) and Pango (`sudo apt-get install libpango
 uv run yl-resume                      # resume.md -> dist/resume.pdf + dist/resume.docx
 uv run yl-resume other.md -o out.pdf  # any file; Word goes next to it (out.docx)
 uv run yl-resume --no-docx            # PDF only (--docx PATH to put the Word file elsewhere)
-uv run yl-resume --exports            # also dist/resume.html, .json and .xml (the same data in both)
+uv run yl-resume --exports            # also dist/resume.html, .json and .xml (both in the JSON Resume format)
 uv run yl-resume --html dist/r.html   # also dump the intermediate HTML
 uv run pytest
 ```
@@ -67,6 +67,14 @@ python3 scripts/theme.py --bump   # pin the newest theme (yl-theme also opens a 
 
 The theme's fonts (Calibre, SF Mono) are licensed and this repo is public, so they are not included: the page uses
 system fonts. The theme does not affect the PDF or the Word file.
+
+## JSON and XML
+
+`resume.json` follows the [JSON Resume](https://jsonresume.org) schema, and a test validates it against
+`tests/jsonresume-schema.json` (MIT, version 1.11.0). `resume.xml` holds the same structure. The sections are matched by
+title ("... Experience", "Education", "Skills"); a new kind of section fails the build until `data_out.py` maps it.
+
+The page opens each format in a new tab. Browsers cannot show a Word file, so that link uses Microsoft's web viewer.
 
 ## Markdown conventions
 

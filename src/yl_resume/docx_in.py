@@ -131,8 +131,6 @@ def to_markdown(path: Path) -> str:
     blocks: list[tuple[str, str]] = []
     for p in rest:
         segs = _segments(p)
-        if not segs:
-            continue
         text = p.text.strip()
         first = next(s for s in segs if s.text.strip())
         if _is_bullet(p):
