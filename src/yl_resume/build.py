@@ -9,6 +9,7 @@ Markdown conventions (see resume.md):
 from __future__ import annotations
 
 import html
+import re
 import xml.etree.ElementTree as etree
 from importlib.resources import files
 from pathlib import Path
@@ -63,17 +64,21 @@ def inline(md_text: str) -> str:
     return out.removeprefix("<p>").removesuffix("</p>")
 
 
-def render_html(source: str) -> str:
+def render_html(source: str, standalone: bool = False) -> str:
+    """The page WeasyPrint prints; ``standalone`` is the copy to share, without the font files on this machine."""
     meta, body = split_front_matter(source)
     name = meta.get("name", "")
     contact = " <span class=sep>|</span> ".join(inline(str(c)) for c in meta.get("contact", []))
     content = markdown.markdown(body, extensions=[ResumeExtension()])
     fonts = PACKAGE / "fonts"
     css = (PACKAGE / "resume.css").read_text(encoding="utf-8").replace("{fonts}", Path(str(fonts)).as_uri())
+    if standalone:
+        css = re.sub(r"@font-face \{.*?\}\n", "", css)
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(meta.get("title", name))}</title>
 <meta name="author" content="{html.escape(name)}">
 <style>{css}</style>
