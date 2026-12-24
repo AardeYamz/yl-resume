@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the landing page: site/ -> _site/, with the pinned theme (theme.json) inlined into index.html.
 
-    python scripts/build_site.py    # then copy resume.pdf, resume.docx and resume.md next to it
+    python scripts/build_site.py    # then copy dist/resume.* and resume.md next to it
 """
 import re
 import shutil

@@ -1,6 +1,6 @@
 """Command-line entry points.
 
-  yl-resume [resume.md]          -> dist/resume.pdf and dist/resume.docx
+  yl-resume [resume.md]          -> dist/resume.pdf and dist/resume.docx (--exports: also .html, .json and .xml)
   yl-resume-import resume.docx   -> resume.md, then the same build
 """
 
@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 from yl_resume.build import build, render_html
+from yl_resume.data_out import to_json, to_xml
 from yl_resume.docx_in import to_markdown
 from yl_resume.docx_out import write_docx
 
@@ -39,11 +40,19 @@ def build_main(argv: list[str] | None = None) -> None:
     parser.add_argument("source", nargs="?", default="resume.md", type=Path)
     _output_args(parser)
     parser.add_argument("--html", type=Path, help="also write the intermediate HTML here (for debugging)")
+    parser.add_argument("--exports", action="store_true", help="also write .html, .json and .xml next to the PDF")
     args = parser.parse_args(argv)
     if args.html:
         args.html.parent.mkdir(parents=True, exist_ok=True)
         args.html.write_text(render_html(args.source.read_text(encoding="utf-8")), encoding="utf-8")
     _build_all(args.source, args.output, _docx_path(args), args.max_pages)
+    if args.exports:
+        source = args.source.read_text(encoding="utf-8")
+        exports = {".html": render_html(source, standalone=True), ".json": to_json(source), ".xml": to_xml(source)}
+        for suffix, text in exports.items():
+            path = args.output.with_suffix(suffix)
+            path.write_text(text, encoding="utf-8")
+            print(f"Wrote {path}", file=sys.stderr)
 
 
 def import_main(argv: list[str] | None = None) -> None:
