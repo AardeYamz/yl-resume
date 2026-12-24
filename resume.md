@@ -58,8 +58,8 @@ Software developer with 5+ years at Voya Financial building and modernizing Java
 
 ## Skills
 
-**Languages & frameworks:** Java, Spring Boot, JPA, Struts, JBoss, Angular, React, JavaScript, TypeScript, Python, SQL, Apex
+**Languages & frameworks:** Java, Spring Boot, JPA, Struts, Angular, React, JavaScript, TypeScript, Python
 
-**Cloud & DevOps:** Azure, OpenShift, Kubernetes, Docker, Podman, Terraform, Ansible, Jenkins, GitHub Actions, Azure DevOps, AWS
+**Cloud & DevOps:** Azure, OpenShift, Kubernetes, Docker, Terraform, Ansible, Jenkins, GitHub Actions, AWS
 
-**Tools & platforms:** GitHub Copilot, Git, Maven, SonarQube, Redis, CyberArk Conjur, Snyk, Active Directory, ServiceNow, Salesforce, Linux
+**Tools & platforms:** GitHub Copilot, Redis, CyberArk Conjur, Snyk, Active Directory, ServiceNow, Salesforce
