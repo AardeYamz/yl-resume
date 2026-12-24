@@ -6,7 +6,7 @@
 
 @page { size: Letter; margin: 0.5in; }
 
-body { font-family: "Resume Serif"; font-size: 11pt; line-height: 1.25; color: #000; margin: 0; }
+body { font-family: "Resume Serif", "Liberation Serif", "Times New Roman", serif; font-size: 11pt; line-height: 1.25; color: #000; margin: 0; }
 a { color: inherit; text-decoration: none; }
 
 header { text-align: center; margin-bottom: 4pt; }
@@ -27,3 +27,7 @@ h4 .right { font-style: normal; }
 ul { margin: 1pt 0 1pt; padding-left: 24pt; }
 li { margin: 0; padding-left: 6pt; }
 p { margin: 1.5pt 0; }
+
+/* the HTML file in a browser; the PDF is print media */
+@media screen { body { max-width: 7.5in; margin: 0 auto; padding: 0.5in 16px; background: #fff; } }
+@media screen and (max-width: 600px) { h3, h4 { flex-wrap: wrap; } .right { padding-left: 0; } }

@@ -11,7 +11,8 @@ My resume, written in Markdown ([`resume.md`](resume.md)) and built with Python 
 can also be imported back into the Markdown.
 
 The newest build is served at <https://resume.yannislam.org/> ([PDF](https://resume.yannislam.org/resume.pdf),
-[Word](https://resume.yannislam.org/resume.docx)), and in the [`latest` release](../../releases/tag/latest).
+[Word](https://resume.yannislam.org/resume.docx), [HTML](https://resume.yannislam.org/resume.html), [Markdown](https://resume.yannislam.org/resume.md),
+[JSON](https://resume.yannislam.org/resume.json), [XML](https://resume.yannislam.org/resume.xml)), and in the [`latest` release](../../releases/tag/latest).
 
 ## Build
 
@@ -21,6 +22,7 @@ Needs [uv](https://docs.astral.sh/uv/) and Pango (`sudo apt-get install libpango
 uv run yl-resume                      # resume.md -> dist/resume.pdf + dist/resume.docx
 uv run yl-resume other.md -o out.pdf  # any file; Word goes next to it (out.docx)
 uv run yl-resume --no-docx            # PDF only (--docx PATH to put the Word file elsewhere)
+uv run yl-resume --exports            # also dist/resume.html, .json and .xml (the same data in both)
 uv run yl-resume --html dist/r.html   # also dump the intermediate HTML
 uv run pytest
 ```
@@ -46,10 +48,25 @@ split on `|`, all-caps bold section titles, bold organization lines and italic r
 ```
 resume.md            the resume source
 site/                landing page for GitHub Pages
-src/yl_resume/       build.py (Markdown -> HTML -> PDF), resume.css, fonts/
+theme.json           the pinned yl-theme version and the SHA-256 of each file
+scripts/             theme.py (fetches and bumps the theme), build_site.py (site/ + theme -> _site/)
+src/yl_resume/       build.py (Markdown -> HTML -> PDF), data_out.py (JSON, XML), resume.css, fonts/
 tests/               build tests
 .github/             CI and Dependabot
 ```
+
+## Landing page
+
+`site/index.html` uses the shared theme from [yl-theme](https://github.com/AardeYamz/yl-theme), served at
+`theme.yannislam.org` and pinned in `theme.json`. Needs Node, which runs the shared fetcher.
+
+```sh
+python3 scripts/build_site.py     # site/ -> _site/, with the theme inlined
+python3 scripts/theme.py --bump   # pin the newest theme (yl-theme also opens a PR for this after each release)
+```
+
+The theme's fonts (Calibre, SF Mono) are licensed and this repo is public, so they are not included: the page uses
+system fonts. The theme does not affect the PDF or the Word file.
 
 ## Markdown conventions
 
@@ -74,7 +91,7 @@ with Times New Roman, SIL OFL 1.1), so the PDF looks the same everywhere.
 | Workflow | What it does | Keys |
 |---|---|---|
 | `ci.yml` | shared lint and `pytest` | none |
-| `build.yml` | builds the PDF and Word file as an artifact on every run; a push to `main` publishes both to the [`latest` release](../../releases/tag/latest) and deploys `site/` plus both files to GitHub Pages (<https://resume.yannislam.org/>) | none (`GITHUB_TOKEN`) |
+| `build.yml` | builds the PDF and Word file as an artifact on every run; a push to `main` publishes both to the [`latest` release](../../releases/tag/latest) and deploys the landing page (`site/` with the pinned theme) plus the PDF, Word, HTML, JSON and XML files and `resume.md` to GitHub Pages (<https://resume.yannislam.org/>) | none (`GITHUB_TOKEN`) |
 
 Shared workflows come from [infra-workflows](https://github.com/AardeYamz/infra-workflows), pinned by SHA. Every job runs on GitHub-hosted `ubuntu-26.04` runners, which are free for public repos. The repo is public, so a pull request from a fork must never reach the self-hosted runner; `ci.yml` and `build.yml` both name the hosted label.
 
