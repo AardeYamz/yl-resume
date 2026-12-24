@@ -17,8 +17,9 @@ def test_page_gets_the_pinned_theme() -> None:
     assert r'<script>x="<\/script>"</script>' in html
     assert "https://theme.yannislam.org/v1/favicon.svg" in html
     assert build_site.MARKER not in html
-    for kind in ("pdf", "docx", "html", "md", "json", "xml"):
-        assert f'href="resume.{kind}"' in html
+    for kind in ("pdf", "html", "md", "json", "xml"):
+        assert f'href="resume.{kind}" target="_blank"' in html
+    assert "resume.docx" in html
 
 
 def test_page_without_the_marker_is_refused() -> None:
