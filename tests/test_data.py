@@ -75,6 +75,12 @@ def test_structure() -> None:
     }
 
 
+def test_phone_and_undated_role() -> None:
+    data = to_data('---\ncontact: ["[555-0100](tel:+15550100)"]\n---\n## Experience\n\n### **A**\n\n#### Dev\n')
+    assert data["basics"]["phone"] == "555-0100"
+    assert data["work"] == [{"name": "A", "position": "Dev"}]
+
+
 @pytest.mark.parametrize(
     ("source", "message"),
     [
