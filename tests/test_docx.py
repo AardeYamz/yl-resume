@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import pytest
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.shared import Inches
@@ -73,10 +74,34 @@ def test_import_handles_word_quirks(tmp_path: Path) -> None:
     )
 
 
+def test_formatting_and_link_anchors_round_trip(tmp_path: Path) -> None:
+    md = "---\nname: Jane Doe\ntitle: Jane Doe Resume\n---\n\nPlain, _italic_ and [a link](https://a.com/page#part).\n"
+    out = tmp_path / "r.docx"
+    write_docx(md, out)
+    doc = Document(out)
+    link = doc.paragraphs[1].hyperlinks[0]
+    link._hyperlink.anchor = "part"  # how Word itself stores a link's #part: apart from the address
+    doc.part.rels[link._hyperlink.rId]._target = "https://a.com/page"
+    doc.paragraphs[1].add_run("")  # an empty run, which Word leaves behind
+    doc.save(out)
+    assert to_markdown(out) == md
+
+
+def test_empty_heading_and_empty_document(tmp_path: Path) -> None:
+    out = tmp_path / "r.docx"
+    write_docx("---\nname: Jane Doe\n---\n\n###\n\nText\n", out)
+    assert to_markdown(out).endswith("---\n\nText\n")
+    Document().save(out)
+    with pytest.raises(SystemExit, match="has no text"):
+        to_markdown(out)
+
+
 def test_cli_builds_both_and_imports(tmp_path: Path) -> None:
     pdf = tmp_path / "out" / "resume.pdf"
-    build_main([str(ROOT / "resume.md"), "-o", str(pdf)])
+    page = tmp_path / "debug" / "resume.html"
+    build_main([str(ROOT / "resume.md"), "-o", str(pdf), "--html", str(page)])
     assert pdf.exists() and pdf.with_suffix(".docx").exists()
+    assert "Yannis Lam" in page.read_text(encoding="utf-8")
 
     md = tmp_path / "imported.md"
     import_main([str(pdf.with_suffix(".docx")), "--md", str(md), "-o", str(tmp_path / "again" / "resume.pdf")])
