@@ -19,22 +19,23 @@ jobs:
   ci:
     permissions:
       contents: read
-      pull-requests: write    # ci.yml's nested branch-limit job asks for it (checked at start)
-      security-events: write  # zizmor SARIF
+      pull-requests: write # ci.yml's nested branch-limit job asks for it (checked at start)
+      security-events: write # zizmor SARIF
       actions: read
-      id-token: write         # ci.yml's nested sync-prs job asks for it, even when off
-    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@2758fff932ee5e04f8ac868aec49c601a3d95511 # v1.25.49
+      id-token: write # ci.yml's nested sync-prs job asks for it, even when off
+    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@c99cdbb8e9c43c0b5c3030d56dac72f0f99b401e # v1.26.0
     with:
-      runs-on: ubuntu-26.04  # public repo: never run a fork's pull request code on the self-hosted runner
-      zizmor-advanced-security: true  # public repo: code scanning is free
-      python-version: '3.15'
+      prettier: true
+      runs-on: ubuntu-26.04 # public repo: never run a fork's pull request code on the self-hosted runner
+      zizmor-advanced-security: true # public repo: code scanning is free
+      python-version: "3.15"
       # WeasyPrint renders through Pango; HarfBuzz-Subset keeps embedded fonts small.
       install: >-
         sudo apt-get update -q && sudo apt-get install -yq libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 &&
         python -m pip install -q uv && uv sync --locked
       test: uv run pytest
       # resume.md is the product here, so a change to it must still run the tests (page-count check).
-      docs-only-paths: ':(glob)README.md LICENSE .gitignore'
+      docs-only-paths: ":(glob)README.md LICENSE .gitignore"
 
   # Test coverage for Codecov; `ci` above runs the same tests as the gate.
   coverage:
@@ -66,5 +67,5 @@ jobs:
     if: github.event_name == 'pull_request'
     permissions:
       contents: read
-      pull-requests: write   # comments which branches to delete
+      pull-requests: write # comments which branches to delete
     uses: AardeYamz/infra-workflows/.github/workflows/branch-limit.yml@2758fff932ee5e04f8ac868aec49c601a3d95511 # v1.25.49

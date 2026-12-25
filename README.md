@@ -80,15 +80,19 @@ The page opens each format in a new tab. Browsers cannot show a Word file, so th
 
 ```markdown
 ---
-name: Your Name             # page header and PDF author
-title: Your Name Resume     # PDF title
+name: Your Name # page header and PDF author
+title: Your Name Resume # PDF title
 contact: [Boston, MA, "[site.com](https://site.com)"]
 ---
-## Experience                                # section, ruled underneath
-### **Company** – City, ST | 01/2020 – Present   # text after " | " is right-aligned
-#### Role | 01/2020 – 06/2022                     # italic role line, optional dates
+
+## Experience # section, ruled underneath
+
+### **Company** – City, ST | 01/2020 – Present # text after " | " is right-aligned
+
+#### Role | 01/2020 – 06/2022 # italic role line, optional dates
+
 - Bullet
-**Skills:** plain paragraphs work too
+  **Skills:** plain paragraphs work too
 ```
 
 Styling is in [`src/yl_resume/resume.css`](src/yl_resume/resume.css). The font is bundled Liberation Serif (metric-compatible
@@ -96,9 +100,9 @@ with Times New Roman, SIL OFL 1.1), so the PDF looks the same everywhere.
 
 ## How it is built
 
-| Workflow | What it does | Keys |
-|---|---|---|
-| `ci.yml` | shared lint and `pytest` | none |
+| Workflow    | What it does                                                                                                                                                                                                                                                                                                               | Keys                  |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `ci.yml`    | shared lint and `pytest`                                                                                                                                                                                                                                                                                                   | none                  |
 | `build.yml` | builds the PDF and Word file as an artifact on every run; a push to `main` publishes both to the [`latest` release](../../releases/tag/latest) and deploys the landing page (`site/` with the pinned theme) plus the PDF, Word, HTML, JSON and XML files and `resume.md` to GitHub Pages (<https://resume.yannislam.org/>) | none (`GITHUB_TOKEN`) |
 
 Shared workflows come from [infra-workflows](https://github.com/AardeYamz/infra-workflows), pinned by SHA. Every job runs on GitHub-hosted `ubuntu-26.04` runners, which are free for public repos. The repo is public, so a pull request from a fork must never reach the self-hosted runner; `ci.yml` and `build.yml` both name the hosted label.
