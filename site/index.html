@@ -1,87 +1,37 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Yannis Lam – Resume</title>
-    <meta
-      name="description"
-      content="Yannis Lam's resume, as a PDF, Word, HTML, Markdown, JSON or XML file."
-    />
-    <!-- yl-theme -->
-    <style>
-      /* layout only: colors, type, header and buttons come from yl-theme (scripts/build_site.py inlines it above) */
-      body {
-        margin: 0;
-        min-height: 100vh;
-        min-height: 100dvh;
-        display: flex;
-        flex-direction: column;
-      }
-      main {
-        flex: 1;
-        display: grid;
-        place-content: center;
-        justify-items: center;
-        gap: 1.5rem;
-        padding: 2rem var(--yl-gutter) 6rem;
-        text-align: center;
-      }
-      main p {
-        margin: 0;
-        font-size: 1.125rem;
-      }
-      .files {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.75rem;
-      }
-    </style>
-  </head>
-  <body>
-    <header class="yl-head compact">
-      <a
-        class="yl-brand"
-        href="https://yannislam.org"
-        aria-label="Yannis Lam, home"
-        data-yl-logo
-      ></a>
-      <h1 class="yl-title">Yannis Lam</h1>
-      <button
-        type="button"
-        class="yl-theme-toggle"
-        data-yl-theme-toggle
-      ></button>
-    </header>
-    <main>
-      <p>Resume</p>
-      <a class="yl-btn filled" href="resume.pdf" target="_blank" rel="noopener"
-        >View the PDF</a
-      >
-      <p id="formats">Or open it as</p>
-      <div class="files" role="group" aria-labelledby="formats">
-        <!-- browsers cannot show a .docx, so Microsoft's web viewer opens the published one -->
-        <a
-          class="yl-btn"
-          href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fresume.yannislam.org%2Fresume.docx"
-          target="_blank"
-          rel="noopener"
-          >Word</a
-        >
-        <a class="yl-btn" href="resume.html" target="_blank" rel="noopener"
-          >HTML</a
-        >
-        <a class="yl-btn" href="resume.md" target="_blank" rel="noopener"
-          >Markdown</a
-        >
-        <a class="yl-btn" href="resume.json" target="_blank" rel="noopener"
-          >JSON</a
-        >
-        <a class="yl-btn" href="resume.xml" target="_blank" rel="noopener"
-          >XML</a
-        >
-      </div>
-    </main>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yannis Lam – Resume</title>
+<meta name="description" content="Yannis Lam's resume, as a PDF, Word, HTML, Markdown, JSON or XML file.">
+<!-- yl-theme -->
+<style>
+  /* layout only: colors, type, header and buttons come from yl-theme (scripts/build_site.py inlines it above) */
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  main { flex: 1; display: grid; place-content: center; justify-items: center; gap: 1.5rem; padding: 2rem var(--yl-gutter) 6rem; text-align: center; }
+  main p { margin: 0; font-size: 1.125rem; }
+  .files { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+</style>
+</head>
+<body>
+<header class="yl-head compact">
+  <a class="yl-brand" href="https://yannislam.org" aria-label="Yannis Lam, home" data-yl-logo></a>
+  <h1 class="yl-title">Yannis Lam</h1>
+  <button type="button" class="yl-theme-toggle" data-yl-theme-toggle></button>
+</header>
+<main>
+  <p>Resume</p>
+  <a class="yl-btn filled" href="resume.pdf" target="_blank" rel="noopener">View the PDF</a>
+  <p id="formats">Or open it as</p>
+  <div class="files" role="group" aria-labelledby="formats">
+    <!-- browsers cannot show a .docx, so Microsoft's web viewer opens the published one -->
+    <a class="yl-btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fresume.yannislam.org%2Fresume.docx" target="_blank" rel="noopener">Word</a>
+    <a class="yl-btn" href="resume.html" target="_blank" rel="noopener">HTML</a>
+    <a class="yl-btn" href="resume.md" target="_blank" rel="noopener">Markdown</a>
+    <a class="yl-btn" href="resume.json" target="_blank" rel="noopener">JSON</a>
+    <a class="yl-btn" href="resume.xml" target="_blank" rel="noopener">XML</a>
+  </div>
+</main>
+</body>
 </html>
