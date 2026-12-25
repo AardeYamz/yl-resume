@@ -1,0 +1,61 @@
+name: Pages
+
+# Publishes main at https://resume.yannislam.org/ and every open PR at /pull/<number>/ (listed at /pulls/) on GitHub Pages.
+# A Pages deploy replaces the whole site, so each one uploads main and the newest build of every open PR together; closing a
+# PR removes it. PR builds come from pr-previews.yml, which starts this. Shared logic: AardeYamz/infra-workflows
+# preview-deploy.yml. Triggers are push to main and dispatch only, so no PR code ever runs in a job that can deploy.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+# One lane: a burst of builds ends in one or two deploys, and the last one has everything.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    permissions:
+      contents: read
+      actions: read # lists runs and downloads their artifacts
+      pull-requests: write # comments the preview links
+    uses: AardeYamz/infra-workflows/.github/workflows/preview-deploy.yml@a1f841a0b54236920d9603a81c27bfcd70422341 # v1.26.3
+    with:
+      build-workflow: pr-previews.yml
+      provider: pages
+      runs-on: ubuntu-26.04
+      node-version: lts/* # runs the theme fetcher
+      python-version: "3.15"
+      install: >-
+        sudo apt-get update -q && sudo apt-get install -yq libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 &&
+        python -m pip install -q uv
+      main-build: scripts/build_pages.sh
+      main-output: _site
+      pr-path: pull/{n}
+      preview-url: https://resume.yannislam.org/pull/{n}/
+      index-path: pulls # the list of the open PRs' previews (shared preview-index)
+      index-title: Resume PR previews
+      # The live site must be whole, whatever the PRs hold.
+      stage-command: for f in index.html resume.pdf resume.docx resume.html resume.md resume.json resume.xml; do test -s "site/$f"; done
+
+  # Needs Pages set to "GitHub Actions" in the repo settings, and the github-pages environment limited to main.
+  deploy:
+    needs: stage
+    # !cancelled(): `stage` calls a workflow with a skippable job in it; only its own result counts.
+    if: ${{ !cancelled() && needs.stage.result == 'success' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      pages: write # deploy the site
+      id-token: write # deploy-pages proves where the artifact came from
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: ${{ needs.stage.outputs.pages-artifact }}

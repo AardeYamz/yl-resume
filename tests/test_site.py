@@ -22,6 +22,18 @@ def test_page_gets_the_pinned_theme() -> None:
     assert "resume.docx" in html
 
 
+def test_a_preview_opens_its_own_word_file_and_is_not_indexed() -> None:
+    page = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    assert build_site.for_url(page, build_site.LIVE) == page and "noindex" not in page
+    preview = build_site.for_url(page, "https://resume.yannislam.org/pull/7/")
+    assert "src=https%3A%2F%2Fresume.yannislam.org%2Fpull%2F7%2Fresume.docx" in preview
+    assert '<meta name="robots" content="noindex">' in preview
+    with pytest.raises(SystemExit, match="not an address"):
+        build_site.for_url(page, 'https://a.com/"><script>/')
+    with pytest.raises(SystemExit, match="one Word viewer link"):
+        build_site.for_url("<head>\n", "https://a.com/")
+
+
 def test_page_without_the_marker_is_refused() -> None:
     with pytest.raises(SystemExit, match="exactly once"):
         build_site.render("<html></html>", "")
