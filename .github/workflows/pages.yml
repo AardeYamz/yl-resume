@@ -37,7 +37,8 @@ jobs:
       pr-path: pull/{n}
       preview-url: https://resume.yannislam.org/pull/{n}/
       index-path: pulls # the list of the open PRs' previews (shared preview-index)
-      index-title: Resume PR previews
+      index-title: Resume
+      index-main-url: https://resume.yannislam.org/
       # The live site must be whole, whatever the PRs hold.
       stage-command: for f in index.html resume.pdf resume.docx resume.html resume.md resume.json resume.xml; do test -s "site/$f"; done
 
