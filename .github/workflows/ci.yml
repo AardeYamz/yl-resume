@@ -23,7 +23,7 @@ jobs:
       security-events: write # zizmor SARIF
       actions: read
       id-token: write # ci.yml's nested sync-prs job asks for it, even when off
-    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@d8a6cfa5edb712123a7e03697d6a6090614b2142 # v1.27.3
+    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@3715aa79928393cd5f0ed8d60cdd6cb586714f1d # v1.27.4
     with:
       prettier: true
       runs-on: ubuntu-26.04 # public repo: never run a fork's pull request code on the self-hosted runner
@@ -68,4 +68,4 @@ jobs:
     permissions:
       contents: read
       pull-requests: write # comments which branches to delete
-    uses: AardeYamz/infra-workflows/.github/workflows/branch-limit.yml@d8a6cfa5edb712123a7e03697d6a6090614b2142 # v1.27.3
+    uses: AardeYamz/infra-workflows/.github/workflows/branch-limit.yml@3715aa79928393cd5f0ed8d60cdd6cb586714f1d # v1.27.4
