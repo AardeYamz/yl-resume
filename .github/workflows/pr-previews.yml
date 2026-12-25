@@ -21,11 +21,11 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-      actions: write   # lists runs and artifacts; dispatches pages.yml
+      actions: write # lists runs and artifacts; dispatches pages.yml
     uses: AardeYamz/infra-workflows/.github/workflows/preview-build.yml@2758fff932ee5e04f8ac868aec49c601a3d95511 # v1.25.49
     with:
-      node-version: lts/*   # runs the theme fetcher
-      python-version: '3.15'
+      node-version: lts/* # runs the theme fetcher
+      python-version: "3.15"
       install: >-
         sudo apt-get update -q && sudo apt-get install -yq libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 &&
         python -m pip install -q uv
