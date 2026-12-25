@@ -1,0 +1,3 @@
+# The resume files of PR previews (their pages carry a noindex tag instead).
+User-agent: *
+Disallow: /pull/*/resume.

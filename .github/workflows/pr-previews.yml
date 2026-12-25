@@ -1,0 +1,35 @@
+name: PR previews
+
+# Builds each open PR once per commit (no secrets) and starts pages.yml, which publishes it at
+# https://resume.yannislam.org/pull/<number>/. Shared logic: AardeYamz/infra-workflows preview-build.yml. pull_request only,
+# on purpose: this builds PR code, and a push or dispatch run could write main's Actions cache.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-previews-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  previews:
+    # A fork's run has a read-only token and its PR is never built, so there is nothing for it to do.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write   # lists runs and artifacts; dispatches pages.yml
+    uses: AardeYamz/infra-workflows/.github/workflows/preview-build.yml@2758fff932ee5e04f8ac868aec49c601a3d95511 # v1.25.49
+    with:
+      node-version: lts/*   # runs the theme fetcher
+      python-version: '3.15'
+      install: >-
+        sudo apt-get update -q && sudo apt-get install -yq libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 &&
+        python -m pip install -q uv
+      build: scripts/build_pages.sh https://resume.yannislam.org/pull/{n}/
+      output: _site
+      deploy-workflow: pages.yml
+      runs-on: ubuntu-26.04

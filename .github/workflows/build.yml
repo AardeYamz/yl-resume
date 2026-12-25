@@ -1,8 +1,7 @@
 name: Build
 
-# Builds resume.md into a PDF and a Word file. Every run uploads both as an artifact; a push to main also publishes them
-# to the `latest` release and to GitHub Pages, which serves them at a stable URL:
-#   https://resume.yannislam.org/ (resume.pdf, .docx, .html, .json, .xml and the source, resume.md)
+# Builds resume.md in every format, and the site. Every run uploads the PDF and the Word file as an artifact; a push to main
+# also publishes them to the `latest` release. The site itself is deployed by pages.yml.
 # The repo is public, so every job runs on GitHub-hosted runners; never point it at a self-hosted one.
 on:
   push:
@@ -30,8 +29,10 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false  # nothing to gain on a tiny lockfile; avoids cache-poisoning findings
-      - name: Build PDF, Word, HTML, JSON and XML
-        run: uv run --locked yl-resume resume.md -o dist/resume.pdf --exports
+      # The whole site, so that a pull request that breaks it fails here too (forks get no preview). It fetches the theme with
+      # the runner's own Node.
+      - name: Build the resume and the site
+        run: scripts/build_pages.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: resume
@@ -39,32 +40,6 @@ jobs:
             dist/resume.pdf
             dist/resume.docx
           if-no-files-found: error
-      # Inlines the theme pinned in theme.json (SHA-256 checked) into the landing page; fetched with the runner's own Node.
-      - name: Build the Pages files
-        run: python3 scripts/build_site.py && cp dist/resume.* resume.md _site/
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        if: github.ref == 'refs/heads/main'
-        with:
-          path: _site
-
-  # Needs Pages set to "GitHub Actions" in the repo settings. Done: build type "workflow".
-  pages:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    permissions:
-      pages: write     # deploy the site
-      id-token: write  # deploy-pages proves where the artifact came from
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

@@ -49,7 +49,8 @@ split on `|`, all-caps bold section titles, bold organization lines and italic r
 resume.md            the resume source
 site/                landing page for GitHub Pages
 theme.json           the pinned yl-theme version and the SHA-256 of each file
-scripts/             theme.py (fetches and bumps the theme), build_site.py (site/ + theme -> _site/)
+scripts/             theme.py (fetches and bumps the theme), build_site.py (site/ + theme -> _site/),
+                     build_pages.sh (the whole site: landing page and every format)
 src/yl_resume/       build.py (Markdown -> HTML -> PDF), data_out.py (JSON, XML), resume.css, fonts/
 tests/               build tests
 .github/             CI and Dependabot
@@ -61,7 +62,7 @@ tests/               build tests
 `theme.yannislam.org` and pinned in `theme.json`. Needs Node, which runs the shared fetcher.
 
 ```sh
-python3 scripts/build_site.py     # site/ -> _site/, with the theme inlined
+scripts/build_pages.sh            # the whole site -> _site/: site/ with the theme inlined, and the resume in every format
 python3 scripts/theme.py --bump   # pin the newest theme (yl-theme also opens a PR for this after each release)
 ```
 
@@ -99,9 +100,13 @@ with Times New Roman, SIL OFL 1.1), so the PDF looks the same everywhere.
 | Workflow | What it does | Keys |
 |---|---|---|
 | `ci.yml` | shared lint and `pytest` | none |
-| `build.yml` | builds the PDF and Word file as an artifact on every run; a push to `main` publishes both to the [`latest` release](../../releases/tag/latest) and deploys the landing page (`site/` with the pinned theme) plus the PDF, Word, HTML, JSON and XML files and `resume.md` to GitHub Pages (<https://resume.yannislam.org/>) | none (`GITHUB_TOKEN`) |
+| `build.yml` | builds the resume in every format, and the site; keeps the PDF and Word file as an artifact, and on `main` publishes both to the [`latest` release](../../releases/tag/latest) | none (`GITHUB_TOKEN`) |
+| `pr-previews.yml` | builds each PR's copy of the site, then starts `pages.yml` | none (`GITHUB_TOKEN`) |
+| `pages.yml` | deploys `main` (<https://resume.yannislam.org/>) and every open PR (`/pull/<number>/`, listed at [`/pulls/`](https://resume.yannislam.org/pulls/)) to GitHub Pages, and comments each PR's link | none (`GITHUB_TOKEN`) |
 
-Shared workflows come from [infra-workflows](https://github.com/AardeYamz/infra-workflows), pinned by SHA. Every job runs on GitHub-hosted `ubuntu-26.04` runners, which are free for public repos. The repo is public, so a pull request from a fork must never reach the self-hosted runner; `ci.yml` and `build.yml` both name the hosted label.
+Shared workflows come from [infra-workflows](https://github.com/AardeYamz/infra-workflows), pinned by SHA. Every job runs on GitHub-hosted `ubuntu-26.04` runners, which are free for public repos. The repo is public, so a pull request from a fork must never reach the self-hosted runner; every workflow names the hosted label.
+
+A Pages deploy replaces the whole site, so each one publishes `main` and all previews together: a new, updated or closed PR redeploys the live site too, always from `main`'s own build. Previews are public. PRs from forks get none. Pages caches for 10 minutes, so an update can take that long to show.
 
 `main` is merged into every open PR a few times a day, from [infra-sites](https://github.com/AardeYamz/infra-sites) (`bulk-repos.yml`) with a one-hour GitHub App token; no key for it is stored here. A PR that conflicts gets a comment. Add the `no-sync` label to opt a PR out. Fork and Dependabot PRs are skipped.
 
