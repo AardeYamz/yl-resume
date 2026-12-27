@@ -22,7 +22,7 @@ jobs:
       contents: read
       pull-requests: read
       actions: write # lists runs and artifacts; dispatches pages.yml
-    uses: AardeYamz/infra-workflows/.github/workflows/preview-build.yml@e40adec560b1ce26a629ae5115fbac5710489f58 # v1.27.8
+    uses: AardeYamz/infra-workflows/.github/workflows/preview-build.yml@4402c7cd1db793fdf09ae52308b9627ea3edbdbd # v1.27.10
     with:
       node-version: lts/* # runs the theme fetcher
       python-version: "3.15"
